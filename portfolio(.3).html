@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Clicks_w_Zee</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0e0e0e;
+    --bg2: #161616;
+    --bg3: #1e1e1e;
+    --text: #f0ede6;
+    --muted: #888;
+    --dim: #555;
+    --border: rgba(255,255,255,0.08);
+    --accent: #c8a96e;
+    --accent2: #e8dcc8;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-weight: 300;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 3rem;
+    background: rgba(14,14,14,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .nav-name {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--text);
+    letter-spacing: 0.04em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover, .nav-links a.active { color: var(--text); }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 12rem 3rem 5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-end: center;
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .hero-left h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-left h1 em {
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-bottom: 0.5rem;
+  }
+
+  .hero-right p {
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 340px;
+    margin-left: auto;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 0.5px solid var(--border);
+  }
+
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 400;
+    color: var(--accent);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-top: 4px;
+    display: block;
+  }
+
+  /* ── FILTERS ── */
+  .filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: 1.5rem 3rem;
+    border-bottom: 0.5px solid var(--border);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .filter-bar::-webkit-scrollbar { display: none; }
+
+  .filter-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--dim);
+    margin-right: 2rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .filter-btn {
+    padding: 0.4rem 1.25rem;
+    background: transparent;
+    border: 0.5px solid transparent;
+    color: var(--muted);
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    border-radius: 2px;
+  }
+
+  .filter-btn:hover { color: var(--text); }
+
+  .filter-btn.active {
+    color: var(--accent);
+    border-color: rgba(200,169,110,0.35);
+    background: rgba(200,169,110,0.06);
+  }
+
+  /* ── GALLERY ── */
+  .gallery-wrap {
+    padding: 2.5rem 3rem 4rem;
+  }
+
+  .gallery {
+    columns: 3;
+    column-gap: 14px;
+  }
+
+  .photo-card {
+    break-inside: avoid;
+    margin-bottom: 14px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    cursor: pointer;
+    background: var(--bg3);
+  }
+
+  .photo-card img {
+    width: 100%;
+    display: block;
+    transition: transform 0.5s ease;
+    border-radius: 4px;
+  }
+
+  .photo-card:hover img { transform: scale(1.04); }
+
+  /* placeholder blocks when no real image */
+  .photo-placeholder {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg3);
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    transition: transform 0.5s ease;
+  }
+
+  .photo-card:hover .photo-placeholder { transform: scale(1.04); }
+
+  .photo-placeholder::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.015) 0%, transparent 60%);
+  }
+
+  .placeholder-icon {
+    font-size: 1.5rem;
+    opacity: 0.12;
+    user-select: none;
+  }
+
+  .photo-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 55%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1rem;
+    border-radius: 4px;
+  }
+
+  .photo-card:hover .photo-overlay { opacity: 1; }
+
+  .overlay-cat {
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 3px;
+  }
+
+  .overlay-title {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    color: #fff;
+    font-weight: 400;
+  }
+
+  /* ── CATEGORIES ── */
+  .categories-section {
+    padding: 0 3rem 5rem;
+  }
+
+  .section-heading {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--dim);
+    margin-bottom: 1.5rem;
+  }
+
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+
+  .cat-card {
+    border: 0.5px solid var(--border);
+    border-radius: 4px;
+    padding: 1.5rem 1.25rem;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    background: var(--bg2);
+  }
+
+  .cat-card:hover {
+    border-color: rgba(200,169,110,0.3);
+    background: rgba(200,169,110,0.04);
+  }
+
+  .cat-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+    color: var(--accent);
+    opacity: 0.8;
+  }
+
+  .cat-name {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .cat-count {
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+
+  /* ── ABOUT ── */
+  .about-section {
+    padding: 4rem 3rem;
+    border-top: 0.5px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .about-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 400;
+    color: var(--text);
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+
+  .about-title em { color: var(--accent); font-style: italic; }
+
+  .about-text p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.9;
+    margin-bottom: 1rem;
+  }
+
+  .about-right {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .service-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 1.25rem;
+    border: 0.5px solid var(--border);
+    border-radius: 4px;
+    background: var(--bg2);
+  }
+
+  .service-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .service-name {
+    font-size: 0.85rem;
+    color: var(--text);
+    font-weight: 400;
+  }
+
+  /* ── CONTACT ── */
+  .contact-section {
+    padding: 4rem 3rem;
+    border-top: 0.5px solid var(--border);
+    text-align: center;
+  }
+
+  .contact-section h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+
+  .contact-section p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 2rem;
+  }
+
+  .contact-btns {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    padding: 0.75rem 2rem;
+    border-radius: 3px;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #0e0e0e;
+    border: none;
+  }
+
+  .btn-primary:hover { background: var(--accent2); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+    border: 0.5px solid var(--border);
+  }
+
+  .btn-secondary:hover {
+    border-color: rgba(200,169,110,0.4);
+    color: var(--accent);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 1.5rem 3rem;
+    border-top: 0.5px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer p {
+    font-size: 0.7rem;
+    color: var(--dim);
+    letter-spacing: 0.06em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero { animation: fadeUp 0.8s ease both; }
+  .filter-bar { animation: fadeUp 0.8s 0.1s ease both; }
+  .gallery-wrap { animation: fadeUp 0.8s 0.2s ease both; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .hero { padding: 8rem 1.5rem 3rem; grid-template-columns: 1fr; }
+    .hero-right p { margin-left: 0; }
+    .filter-bar { padding: 1rem 1.5rem; }
+    .gallery-wrap { padding: 2rem 1.5rem 3rem; }
+    .gallery { columns: 2; }
+    .cat-grid { grid-template-columns: repeat(2, 1fr); }
+    .about-section { grid-template-columns: 1fr; padding: 3rem 1.5rem; gap: 2rem; }
+    .categories-section { padding: 0 1.5rem 3rem; }
+    .contact-section { padding: 3rem 1.5rem; }
+    footer { padding: 1.25rem 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+
+  @media (max-width: 560px) {
+    .gallery { columns: 1; }
+    .cat-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+    .hero h1 { font-size: 2.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-name">Clicks_w_Zee</a>
+  <ul class="nav-links">
+    <li><a href="#gallery-section" class="active">Portfolio</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <h1>Every frame<br>tells a <em>story.</em></h1>
+    <div class="hero-stats">
+      <div>
+        <span class="stat-num">69</span>
+        <span class="stat-label">Photos</span>
+      </div>
+      <div>
+        <span class="stat-num">4</span>
+        <span class="stat-label">Specialisms</span>
+      </div>
+      <div>
+        <span class="stat-num">CPT</span>
+        <span class="stat-label">Based in</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <p>Cape Town photographer working across self portraiture, automotive, sport, and live events. Available for commissions throughout South Africa and beyond.</p>
+  </div>
+</section>
+
+<!-- FILTERS -->
+<div class="filter-bar" id="gallery-section">
+  <span class="filter-label">Filter by</span>
+  <button class="filter-btn active" data-cat="all">All work</button>
+  <button class="filter-btn" data-cat="portraits">Self portraits</button>
+  <button class="filter-btn" data-cat="automotive">Automotive</button>
+  <button class="filter-btn" data-cat="sports">Sports</button>
+  <button class="filter-btn" data-cat="events">Events</button>
+</div>
+
+<!-- GALLERY -->
+<div class="gallery-wrap">
+  <div class="gallery" id="gallery"></div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="categories-section" id="categories">
+  <p class="section-heading">Browse by category</p>
+  <div class="cat-grid">
+    <div class="cat-card" onclick="filterByBtn('portraits')">
+      <div class="cat-icon">◎</div>
+      <div class="cat-name">Self portraits</div>
+      <div class="cat-count">17 images</div>
+    </div>
+    <div class="cat-card" onclick="filterByBtn('automotive')">
+      <div class="cat-icon">◈</div>
+      <div class="cat-name">Automotive</div>
+      <div class="cat-count">27 images</div>
+    </div>
+    <div class="cat-card" onclick="filterByBtn('sports')">
+      <div class="cat-icon">◉</div>
+      <div class="cat-name">Sports</div>
+      <div class="cat-count">10 images</div>
+    </div>
+    <div class="cat-card" onclick="filterByBtn('events')">
+      <div class="cat-icon">◆</div>
+      <div class="cat-name">Events</div>
+      <div class="cat-count">15 images</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="about-text">
+    <h2 class="about-title">More than a<br><em>photographer.</em></h2>
+    <p>I started shooting self portraits as a way to understand light on a human subject — and that curiosity spread outward. Cars, athletes, crowds, stages. Every genre teaches you something different.</p>
+    <p>Based in Cape Town with access to some of the world's most dramatic backdrops. Available for travel throughout South Africa and internationally.</p>
+    <div style="margin-top:1.75rem">
+      <a href="#contact" class="btn btn-primary">Book a shoot</a>
+    </div>
+  </div>
+  <div class="about-right">
+    <div class="service-pill"><span class="service-dot"></span><span class="service-name">Self portraiture &amp; personal branding</span></div>
+    <div class="service-pill"><span class="service-dot"></span><span class="service-name">Automotive &amp; motorsport</span></div>
+    <div class="service-pill"><span class="service-dot"></span><span class="service-name">Sport &amp; action photography</span></div>
+    <div class="service-pill"><span class="service-dot"></span><span class="service-name">Events, concerts &amp; corporate</span></div>
+    <div class="service-pill"><span class="service-dot"></span><span class="service-name">Print &amp; digital licensing</span></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <h2>Let's make something.</h2>
+  <p>Reach out to discuss your project — commissions, collaborations, or licensing.</p>
+  <div class="contact-btns">
+    <a href="mailto:Zeeshaanvanderhoven@gmail.com" class="btn btn-primary">✉ Email me</a>
+    <a href="https://instagram.com/Clicks_w_z33" target="_blank" class="btn btn-secondary">Instagram</a>
+    <a href="https://wa.me/27616072935" target="_blank" class="btn btn-secondary">WhatsApp</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Zeeshaan Van Der Hoven · Cape Town, South Africa</p>
+  <p>Clicks_w_Zee Photography</p>
+</footer>
+
+<script>
+  // ── Photo data ──
+  const photos = [
+    // Self Portraits
+    { src:"photos/IMG-20260330-WA0371.jpg", cat:"portraits", title:"Self portrait I" },
+    { src:"photos/IMG-20260330-WA0377.jpg", cat:"portraits", title:"Self portrait II" },
+    { src:"photos/IMG-20260330-WA0382.jpg", cat:"portraits", title:"Self portrait III" },
+    { src:"photos/IMG-20260330-WA0749.jpg", cat:"portraits", title:"Self portrait IV" },
+    { src:"photos/IMG-20260330-WA0023.jpg", cat:"portraits", title:"Self portrait V" },
+    { src:"photos/IMG-20260330-WA0033.jpg", cat:"portraits", title:"Self portrait VI" },
+    { src:"photos/IMG-20260409-WA0126.jpg", cat:"portraits", title:"Self portrait VII" },
+    { src:"photos/IMG-20260409-WA0159.jpg", cat:"portraits", title:"Self portrait VIII" },
+    { src:"photos/IMG-20260409-WA0160.jpg", cat:"portraits", title:"Self portrait IX" },
+    { src:"photos/IMG-20260409-WA0170.jpg", cat:"portraits", title:"Self portrait X" },
+    { src:"photos/IMG-20260409-WA0322.jpg", cat:"portraits", title:"Self portrait XI" },
+    { src:"photos/IMG_9088.JPG",            cat:"portraits", title:"Self portrait XII" },
+    { src:"photos/IMG_9092.JPG",            cat:"portraits", title:"Self portrait XIII" },
+    { src:"photos/IMG_1187.JPG",            cat:"portraits", title:"Self portrait XIV" },
+    { src:"photos/_MG_0181.JPG",            cat:"portraits", title:"Self portrait XV" },
+    { src:"photos/_MG_0234.JPG",            cat:"portraits", title:"Self portrait XVI" },
+    { src:"photos/IMG_0260.JPG",            cat:"portraits", title:"Self portrait XVII" },
+    // Sports
+    { src:"photos/IMG_9409 (1).jpg", cat:"sports", title:"Sports I" },
+    { src:"photos/IMG_9507.jpg",     cat:"sports", title:"Sports II" },
+    { src:"photos/IMG_0225.jpg",     cat:"sports", title:"Sports III" },
+    { src:"photos/IMG_0242.jpg",     cat:"sports", title:"Sports IV" },
+    { src:"photos/IMG_0283.JPG",     cat:"sports", title:"Sports V" },
+    { src:"photos/IMG_0309.jpg",     cat:"sports", title:"Sports VI" },
+    { src:"photos/IMG_0969.jpg",     cat:"sports", title:"Sports VII" },
+    { src:"photos/IMG_1023.jpg",     cat:"sports", title:"Sports VIII" },
+    { src:"photos/IMG_1522.jpg",     cat:"sports", title:"Sports IX" },
+    { src:"photos/IMG_2343.jpg",     cat:"sports", title:"Sports X" },
+    // Cars
+    { src:"photos/IMG_0400.jpg",              cat:"automotive", title:"Automotive I" },
+    { src:"photos/IMG_0404.jpg",              cat:"automotive", title:"Automotive II" },
+    { src:"photos/IMG_0416.jpg",              cat:"automotive", title:"Automotive III" },
+    { src:"photos/IMG_0419.jpg",              cat:"automotive", title:"Automotive IV" },
+    { src:"photos/IMG_0426.jpg",              cat:"automotive", title:"Automotive V" },
+    { src:"photos/IMG_0428.jpg",              cat:"automotive", title:"Automotive VI" },
+    { src:"photos/IMG_0442.jpg",              cat:"automotive", title:"Automotive VII" },
+    { src:"photos/IMG_0450.jpg",              cat:"automotive", title:"Automotive VIII" },
+    { src:"photos/IMG_0457.jpg",              cat:"automotive", title:"Automotive IX" },
+    { src:"photos/IMG_0461.jpg",              cat:"automotive", title:"Automotive X" },
+    { src:"photos/IMG_0464.jpg",              cat:"automotive", title:"Automotive XI" },
+    { src:"photos/IMG_0465.jpg",              cat:"automotive", title:"Automotive XII" },
+    { src:"photos/IMG_0469.jpg",              cat:"automotive", title:"Automotive XIII" },
+    { src:"photos/IMG_0472.jpg",              cat:"automotive", title:"Automotive XIV" },
+    { src:"photos/IMG_0475.jpg",              cat:"automotive", title:"Automotive XV" },
+    { src:"photos/IMG_0481.jpg",              cat:"automotive", title:"Automotive XVI" },
+    { src:"photos/IMG_0483.jpg",              cat:"automotive", title:"Automotive XVII" },
+    { src:"photos/IMG_4586.jpg",              cat:"automotive", title:"Automotive XVIII" },
+    { src:"photos/IMG_4605.jpg",              cat:"automotive", title:"Automotive XIX" },
+    { src:"photos/IMG_4647.jpg",              cat:"automotive", title:"Automotive XX" },
+    { src:"photos/IMG_4671.jpg",              cat:"automotive", title:"Automotive XXI" },
+    { src:"photos/IMG_4828.jpg",              cat:"automotive", title:"Automotive XXII" },
+    { src:"photos/IMG_4901.jpg",              cat:"automotive", title:"Automotive XXIII" },
+    { src:"photos/IMG_5001.jpg",              cat:"automotive", title:"Automotive XXIV" },
+    { src:"photos/IMG_5278.jpg",              cat:"automotive", title:"Automotive XXV" },
+    { src:"photos/IMG_5431.jpg",              cat:"automotive", title:"Automotive XXVI" },
+    { src:"photos/IMG-20260518-WA0015.jpg",   cat:"automotive", title:"Automotive XXVII" },
+    // Events
+    { src:"photos/IMG_6285.jpg", cat:"events", title:"Events I" },
+    { src:"photos/IMG_6288.jpg", cat:"events", title:"Events II" },
+    { src:"photos/IMG_6297.jpg", cat:"events", title:"Events III" },
+    { src:"photos/IMG_6309.jpg", cat:"events", title:"Events IV" },
+    { src:"photos/IMG_6481.jpg", cat:"events", title:"Events V" },
+    { src:"photos/IMG_6572.jpg", cat:"events", title:"Events VI" },
+    { src:"photos/IMG_6870.jpg", cat:"events", title:"Events VII" },
+    { src:"photos/IMG_7456.jpg", cat:"events", title:"Events VIII" },
+    { src:"photos/IMG_7537.jpg", cat:"events", title:"Events IX" },
+    { src:"photos/IMG_7539.jpg", cat:"events", title:"Events X" },
+    { src:"photos/IMG_7976.jpg", cat:"events", title:"Events XI" },
+    { src:"photos/IMG_8024.jpg", cat:"events", title:"Events XII" },
+    { src:"photos/IMG_8036.jpg", cat:"events", title:"Events XIII" },
+    { src:"photos/IMG_8158.jpg", cat:"events", title:"Events XIV" },
+    { src:"photos/IMG_8267.jpg", cat:"events", title:"Events XV" },
+  ];
+
+  function makeCard(p) {
+    const card = document.createElement("div");
+    card.className = "photo-card";
+    card.dataset.cat = p.cat;
+    card.innerHTML = `
+      <img src="${p.src}" alt="${p.title}" style="width:100%;display:block;border-radius:4px;transition:transform 0.5s ease;">
+      <div class="photo-overlay">
+        <div class="overlay-cat">${p.cat}</div>
+        <div class="overlay-title">${p.title}</div>
+      </div>
+    `;
+    return card;
+  }
+
+  function renderGallery(filter) {
+    const gal = document.getElementById("gallery");
+    gal.innerHTML = "";
+    const items = filter === "all" ? photos : photos.filter(p => p.cat === filter);
+    items.forEach(p => gal.appendChild(makeCard(p)));
+  }
+
+  renderGallery("all");
+
+  // Filter buttons
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderGallery(btn.dataset.cat);
+    });
+  });
+
+  function filterByBtn(cat) {
+    document.getElementById("gallery-section").scrollIntoView({ behavior: "smooth" });
+    setTimeout(() => {
+      document.querySelectorAll(".filter-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.cat === cat);
+      });
+      renderGallery(cat);
+    }, 400);
+  }
+</script>
+</body>
+</html>
